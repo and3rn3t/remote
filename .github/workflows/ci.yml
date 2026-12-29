@@ -14,6 +14,7 @@ jobs:
   build-and-test:
     name: Build & Test
     runs-on: macos-15
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -26,6 +27,7 @@ jobs:
 
       - name: Build
         run: |
+          set -o pipefail # or a failure is lost: only xcpretty's exit code would count
           xcodebuild build \
             -project remote/remote.xcodeproj \
             -scheme remote \
@@ -37,11 +39,15 @@ jobs:
         run: sudo xcodebuild -downloadPlatform iOS
 
       - name: Test with Coverage
+        # Only the unit tests: on GitHub's Macs the UI tests waited up to two hours for a simulator and then gave up.
         run: |
+          set -o pipefail
           xcodebuild test \
             -project remote/remote.xcodeproj \
             -scheme remote \
             -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' \
+            -only-testing:remoteTests \
+            -parallel-testing-enabled NO \
             -enableCodeCoverage YES \
             -derivedDataPath ./DerivedData \
             -skipPackagePluginValidation \
