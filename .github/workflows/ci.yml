@@ -39,7 +39,7 @@ jobs:
         run: sudo xcodebuild -downloadPlatform iOS
 
       - name: Test with Coverage
-        # Only the unit tests: on GitHub's Macs the UI tests waited up to two hours for a simulator and then gave up.
+        # Only the unit tests: on GitHub's Macs the UI tests waited 40 minutes for a simulator and then gave up.
         run: |
           set -o pipefail
           xcodebuild test \
