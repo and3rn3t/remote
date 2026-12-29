@@ -578,7 +578,11 @@ final class DenonAPI {
         case "N":
             if trimmed.hasPrefix("NSE") { parseNowPlayingResponse(trimmed) }
         case "S":
-            parseSystemResponse(trimmed)
+            if trimmed.hasPrefix("SI") {
+                parseMainZoneResponse(trimmed)
+            } else {
+                parseSystemResponse(trimmed)
+            }
         case "P":
             if trimmed.hasPrefix("PS") {
                 parseParameterResponse(trimmed)
