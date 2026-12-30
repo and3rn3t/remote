@@ -295,7 +295,7 @@ All network operations use structured error types (`DenonError`) with rich descr
 
 ### Testing
 
-The project includes 70+ unit tests (Swift Testing framework) covering model defaults, response parsing (main zone, zone 2/3, now playing, tone, EQ, sleep timer, receiver info), and helper logic. UI tests cover launch, navigation, and the add receiver flow.
+The project includes 70+ unit tests (Swift Testing framework) covering model defaults, response parsing (main zone, zone 2/3, now playing, tone, EQ, sleep timer, receiver info), and helper logic. UI tests cover launch, navigation, and the add receiver flow; run those in Xcode, as CI runs only the unit tests.
 
 ## Credits
 
